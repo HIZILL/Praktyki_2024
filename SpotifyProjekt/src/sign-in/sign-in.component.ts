@@ -10,7 +10,7 @@ import { FunctionService } from '../function.service';
 })
 export class SignInComponent {
   constructor(
-    private functionService: FunctionService
+    public functionService: FunctionService
   ){ }
 
   generateRandomString(): string {
