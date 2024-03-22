@@ -1,0 +1,287 @@
+ng new Nazwa_projektu --no-standalone
+
+1. Nie zgadzasz się na ten pierwszy coś => Jeżeli się zgodzisz to nie możesz użyć standalone: true w app.component.ts
+2. Nie zgzadzasz się na google
+
+Ruszenie: npm start | ng serve
+Flagi: --port 4201 , --no-standalone => tworzy projekt z @NgModule oraz tworzy plik app.module.ts
+
+ERROR: Error: This command is not available when running the Angular CLI outside a workspace. 
+1. => C:\Users\j.nocon\Desktop\Angular_nauka\Zadanie_3\Nazwa_Projektu i potem wpisz ng serve
+2. => 1. Otwórz konsole powershell
+      1. netstat -ano | findstr :4200 - Szukasz to co jest na lisening
+      2. taskkill /PID <PID> /F - w miejsce <PID> wpisujesz to co jest w wartości lisening
+
+PROBLEM Z INSTALACJĄ NPM 
+1. npm i --force 
+2. npm run start 
+3. Powinno zadziałać bo już ci to pomogło
+
+tsconfig.json => ustawienie static: true=>false;
+
+TIPPPP: Jak masz 5000 błędów a robisz zmiany to uruchom ponownie aplikacje ctrl + c potem npm start | ng serve
+
+
+
+Interpolacja {{ zmienna }} - Występuje w HTML
+
+template var #filter - Występuje w HTML
+
+Binding - Występuje w HTML
+	1. <a [title]="product.name + ' details'" ></a>
+	2. <p *ngIf="product.description">
+
+		{{ product.name }}
+	   </p>
+	3. <button (click)="share()" >
+		Share
+	   </button>
+
+Pipe formating 
+
+1. import { CommonModule } from '@angular/common';   imports: [CommonModule]
+2. Przykładowe użycie: <h2>{{hero.name | uppercase }} Details</h2>
+
+
+Import 
+1. import { COS } from '@angular/przyklad';
+2. imports: [
+	COS
+]
+
+
+Tworzenie pliku z danymi ( Tablica zawierająca obiekty ) - interfejs
+
+1. Stworzenie pliku.ts 
+
+export interface Product {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+}
+
+export const products = [
+  {
+    id: 1,
+    name: 'Phone XL',
+    price: 799,
+    description: 'A large phone with one of the best screens'
+  }
+];
+
+2. import { Product, products } from 'ścieżka_do_pliku'; , import { CommonModule } from '@angular/common'; , imports: [CommonModule],
+3. Żeby przelecieć przez cały obiekt let produkt of products
+4. UWAGA: Albo będziesz miał tak jak nazwałeś zmienną products albo Products
+
+Tworzenie pliku z danymi ( Tablica zawierająca obiekty ) - interfejs 2 SPOSÓB
+
+1. tworzysz plik .ts który zawiera interfajs zawartość: 
+export interface Hero {
+  id: number;
+  name: string;
+}
+
+2. importujesz plik z interfajsem tam gdzie będziesz o potrzebował
+import { Hero } from '../hero';
+
+3. W export class HeroesComponent {
+  hero: Hero = {
+    id: 1,
+    name: 'Windstorm'
+  };
+}
+
+ngFor, ngIf 
+
+1. import { CommonModule } from '@angular/common';
+2. imports: [CommonModule],
+
+
+
+
+Tworzenie komponentu 
+
+Flagi: 
+m => module
+s => service
+-generate == -g
+--inline-template => Usuwa plik .html podczas generowania komponentu
+--inline-style => Usuwa plik .css podczas generowania komponentu
+--skip-tests == -s => usuwa plik .spec.ts
+--style=scc | scss | sass => Zamiast pliku.css możesz wygenerować plik.scss
+
+ng g component housingLocation --inline-template --skip-tests
+
+Folder housing-location
+Plik housing-location.component.css
+Plik housing-location.component.ts
+
+
+ng g component materialyNaZime lub materialy-na-zime
+
+Folder materialy-na-zime
+Plik materialy-na-zime.component.css
+Plik materialy-na-zime.component.html
+Plik materialy-na-zime.component.spec.ts
+Plik materialy-na-zime.component.ts
+
+Inny przykład:
+
+ng g component takToDzieliDuzeLitery
+
+Folder tak-to-dzieli-duze-litery
+Plik tak-to-dzieli-duze-litery.component.css
+Plik tak-to-dzieli-duze-litery.component.html
+Plik tak-to-dzieli-duze-litery.component.spec.ts
+Plik tak-to-dzieli-duze-litery.component.ts
+
+
+Dodawanie komponentu do app-layout
+
+1. Sprawdź w pliku .ts czy standalone = true
+2. W pliku app.components.ts ( ten plik może nazywać się inaczej np: home.component.ts ) należy:
+	1. import { NazwaTwojegoKomponentuComponent } from 
+	'./ścieżka/do/katalogu/z/komponentem/nazwa-twojego-komponentu.component';
+	2. @NgModule({
+		declarations: [
+    		// inne deklaracje
+    		NazwaTwojegoKomponentuComponent,
+  	        ],
+	    ],
+
+	3. template: `
+	<app-nazwa-twojego-komponentu></app-nazwa-twojego-komponentu>	
+	`,
+3. Aby zmienić zawartość wyświetlanego tekstu to wchodzisz w plik.html i modyfikujesz plik.
+	Jeżeli chcesz użyć zmiennej z pliku.ts musisz ją dać do export class NazwaTwojegoKomponentu {}
+
+
+Style - jak zmieniać ? 
+
+1. style.css => kaskadowy arkusz styli globalny do niego importujesz inne style. Jak w .css komponentów nie ma styli to w tedy styl bądź style są czytane z tego pliku
+
+Input
+
+1. import { input } from '@angular/core'
+2. export class COS {
+  @Input() Housinglocation!: Housinglocation
+}
+3. Wyświetlanie danych z inputa   
+template: `
+    <p [Housinglocation]='housingLocation' ></p>
+  `,
+
+Routes - aplikacji jednostronowych (SPA)
+
+1. Tworzysz plik routes.ts zawierający: 
+- importy plików których dane mają być pokazywane na stronie w sposób aplikacji jednostronowych (SPA)
+- zmienna stała będąca tablicą przechowywującą obiekty. Każdy obiekt zawiera: 
+const routeConfig: Routes = [obkiety]
+	- path,
+	- component: Nazwa_komponentu,
+	- title: 'Nazwa strony'
+export default routeConfig;
+
+2. Zmiany w pliku main.ts:
+import routeConfig from './app/routes'; // importowanie zmiennej z pliku routes.ts
+bootstrapApplication(AppComponent,
+  {
+    providers: [
+      provideProtractorTestingSupport(),
+      provideRouter(routeConfig) // routeConfig to zmienna z pliku routes.ts
+    ]
+  }
+).catch(err=> console.error(err));
+
+3. Zmiany w pliku app.component.ts:
+- import { RouterModule } from '@angular/router'
+- imports: [
+	RouterModule
+]
+- Poprzez binding wykorzystujemy funkcje routerLink np: <a [routerLink]="['/']"></a>
+
+
+JSON server
+
+Zapisanie: Plik json zapisz w ścieżce src\ a nie w src\app
+Odpalanie: json-server --watch db.json | json-server db.json
+Zamykanie: Ctrl + C
+Version: json-server --version
+
+Plik json nie ma konfiguracji w pliku package.json
+
+1. npm i -g json-server
+
+2. service.ts zawiera:
+  url = 'http://localhost:3000/locations';
+  async getAllHousingLocations(): Promise<HousingLocation[]> {
+    const data = await fetch(this.url);
+    return await data.json() ?? [];
+  }
+  async getHousingLocationById(id: number): Promise<HousingLocation | undefined> {
+    const data = await fetch(`${this.url}/${id}`);
+    return await data.json() ?? {};
+  }
+
+3. Aktualizacja stron component.ts które mają teraz za zadanie wczytać dane z WEB server a nie lokalnie.
+constructor(){
+	this.housingService.getHousingLocationById(housingLocationId).then(housingLocation 	=> { this.housingLocation = housingLocation; });
+}
+
+
+PLIK
+
+app.module.ts zawartość:
+import { NgModule }      from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { AppComponent }  from './app.component';
+
+@NgModule({
+  imports:      [ BrowserModule ],
+  declarations: [ AppComponent ],
+  bootstrap:    [ AppComponent ]
+})
+export class AppModule { }
+
+Nazwa_pliku.service.ts zawartości:
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class HeroService {
+
+  constructor() { }
+
+}
+
+
+app-routing.module.ts (ng g m app-routing --flat --module=app) zawiera:
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@NgModule({
+  imports: [
+    CommonModule
+  ],
+  declarations: []
+})
+export class AppRoutingModule { }
+
+
+PRZYKŁADOWE PROBLEMY Z CZYMŚ CO NIE JEST ZAIMPORTOWANE
+
+1. Przykładowy kod:
+res.redirect('https://accounts.spotify.com/authorize?' +
+querystring.stringify({ // querystring jest błędem 
+  response_type: 'code',
+  client_id: this.CLIENT_ID,
+  scope: this.scope,
+  redirect_uri: this.REDIRECT_URL,
+  state: this.state
+}));
+    });
+  }
+}
+2. Po wpisaniu: import * as querystring from 'querystring' kod działa :-)

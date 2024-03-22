@@ -1,0 +1,16 @@
+R3InjectorError(Standalone[_AppComponent])[_HttpHeaders -> _HttpHeaders -> _HttpHeaders]: 
+  NullInjectorError: No provider for _HttpHeaders!
+
+Rozwiązanie: Dodanie do app.component.ts:
+
+import { SignInComponent } from './sign-in/sign-in.component';
+
+imports: [ SignInComponent ]
+
+constructor(public signInComponent:SignInComponent){}
+
+
+
+
+R3InjectorError(Standalone[_AppComponent])[_SignInComponent -> _SignInComponent -> _SignInComponent]: 
+  NullInjectorError: No provider for _SignInComponent!
